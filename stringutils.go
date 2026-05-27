@@ -5,6 +5,11 @@ import (
 	"strings"
 )
 
+// Throw panics with err, to be recovered by Try.
+func Throw(err error) {
+	panic(err)
+}
+
 // Truncate shortens s to at most n runes, appending "..." if truncation happened.
 // The total length of the returned string must not exceed n.
 func Truncate(s string, n int) string {
@@ -12,8 +17,7 @@ func Truncate(s string, n int) string {
 	if len(runes) <= n {
 		return s
 	}
-	// BUG: this returns n+3 runes total instead of n.
-	return string(runes[:n]) + "..."
+	return string(runes[:n-3]) + "..."
 }
 
 // CountWords returns the number of whitespace-separated words in s.
@@ -25,10 +29,10 @@ func CountWords(s string) int {
 	return len(strings.Fields(s))
 }
 
-// Repeat returns s concatenated n times. Returns an error if n is negative.
-func Repeat(s string, n int) (string, error) {
+// Repeat returns s concatenated n times. Panics if n is negative.
+func Repeat(s string, n int) string {
 	if n < 0 {
-		return "", errors.New("n must be non-negative")
+		Throw(errors.New("n must be non-negative"))
 	}
-	return strings.Repeat(s, n), nil
+	return strings.Repeat(s, n)
 }
