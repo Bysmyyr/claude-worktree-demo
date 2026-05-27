@@ -1,0 +1,18 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries / coverage
+*.test
+*.out
+coverage.*
+
+# Go workspaces
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
