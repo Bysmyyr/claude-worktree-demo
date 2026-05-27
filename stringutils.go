@@ -12,8 +12,7 @@ func Truncate(s string, n int) string {
 	if len(runes) <= n {
 		return s
 	}
-	// BUG: this returns n+3 runes total instead of n.
-	return string(runes[:n]) + "..."
+	return string(runes[:n-3]) + "..."
 }
 
 // CountWords returns the number of whitespace-separated words in s.
