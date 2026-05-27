@@ -5,8 +5,11 @@ import (
 	"strings"
 )
 
-// Throw panics with err, to be recovered by Try.
+// Throw panics with err, to be recovered by Try. No-ops on nil.
 func Throw(err error) {
+	if err == nil {
+		return
+	}
 	panic(err)
 }
 

@@ -47,12 +47,7 @@ func TestCountWords(t *testing.T) {
 }
 
 func TestRepeat(t *testing.T) {
-	var got string
-	Try(func() {
-		got = Repeat("ab", 3)
-	}).Catch(func(err error) {
-		t.Fatalf("unexpected error: %v", err)
-	})
+	got := Repeat("ab", 3)
 	if got != "ababab" {
 		t.Errorf("Repeat(\"ab\", 3) = %q, want %q", got, "ababab")
 	}
